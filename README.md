@@ -51,7 +51,16 @@ This game is built entirely from scratch using **HTML, CSS, JavaScript**, and **
 2. Open `index.html` directly in any modern web browser (Chrome, Edge, Firefox, Safari).
 3. Ensure your browser allows audio playback to experience the dynamic soundtrack.
 
+---
+
+   ### Credits & Asset Disclosure
+* **Code & Engine:** Custom built from scratch using HTML/CSS/Vanilla JS and the open-source **Three.js (r128)** library. No pre-built 2048 source code was used.
+* **Audio & Assets:** Audio music and sound effects are original composition by Kenny Ken Wan Jin (except the memes). Pets sprite are self-drawn by Sim Pei Jun
+* **AI Disclosure:** AI was used in generating the codes, which include UI designs and Three.js designs for the game. 
+
 * **Developer Team:** Wong Ing Khing, Teo Yik Kiat, Sim Pei Jun, Kenny Ken Wan Jin
+
+  
 
   ---
   ## License
@@ -60,7 +69,4 @@ Proprietary software. Copyright (c) 2026 Sui Bian Fang. All rights reserved.
 
 No commercial or non-commercial use is permitted without prior permission.
 
-### Credits & Asset Disclosure
-* **Code & Engine:** Custom built from scratch using HTML/CSS/Vanilla JS and the open-source **Three.js (r128)** library. No pre-built 2048 source code was used.
-* **Audio & Assets:** Audio music and sound effects are original composition by Kenny Ken Wan Jin (except the memes). Pets sprite are self-drawn by Sim Pei Jun
-* **AI Disclosure:** AI was used in generating the codes, which include UI designs and Three.js designs for the game. 
+

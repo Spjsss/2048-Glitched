@@ -55,11 +55,6 @@ This game is built entirely from scratch using **HTML, CSS, JavaScript**, and **
 2. Open `index.html` directly in any modern web browser (Chrome, Edge, Firefox, Safari).
 3. Ensure your browser allows audio playback to experience the dynamic soundtrack.
 
----
-
-## UM Game Jam 2026 Details
-* **Theme Implementation:** Our game interprets the theme through the lens of digital corruption. The player starts in a familiar, comfortable state, but as they progress, the environment forcefully shifts dimensions and introduces chaotic elements (glitches, bombs, shifting mechanics).
-* **Team Name:** sui bian fang
 * **Team Members:** Wong Ing Khing, Teo Yik Kiat, Sim Pei Jun, Kenny Ken Wan Jin
 
 ### Credits & Asset Disclosure

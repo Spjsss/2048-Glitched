@@ -1,7 +1,3 @@
-/* * Copyright (c) 2026 [Sui Bian Fang]. 
- * This project is proprietary. No commercial or non-commercial 
- * use is permitted without a specific license agreement.
- */
 # 2048-GLITCHED
 **The Classic Puzzle, Corrupted and Multiplied.**
 
@@ -55,7 +51,14 @@ This game is built entirely from scratch using **HTML, CSS, JavaScript**, and **
 2. Open `index.html` directly in any modern web browser (Chrome, Edge, Firefox, Safari).
 3. Ensure your browser allows audio playback to experience the dynamic soundtrack.
 
-* **Team Members:** Wong Ing Khing, Teo Yik Kiat, Sim Pei Jun, Kenny Ken Wan Jin
+* **Developer Team:** Wong Ing Khing, Teo Yik Kiat, Sim Pei Jun, Kenny Ken Wan Jin
+
+  ---
+  ## License
+
+Proprietary software. Copyright (c) 2026 Sui Bian Fang. All rights reserved.
+
+No commercial or non-commercial use is permitted without prior permission.
 
 ### Credits & Asset Disclosure
 * **Code & Engine:** Custom built from scratch using HTML/CSS/Vanilla JS and the open-source **Three.js (r128)** library. No pre-built 2048 source code was used.

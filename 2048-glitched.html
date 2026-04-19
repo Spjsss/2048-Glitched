@@ -1,0 +1,179 @@
+/* * Copyright (c) 2026 [Sui Bian Fang]. 
+ * This project is proprietary. No commercial or non-commercial 
+ * use is permitted without a specific license agreement.
+ */
+<!DOCTYPE html>
+<html lang="en" data-ui="A" data-radius="medium" data-mode="flat2d">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Ultimate 3D 2048 Collection</title>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+  <div id="start-overlay">
+    <div class="start-card">
+      <div class="start-brand">
+        <div class="start-title">2048</div>
+        <div class="start-glitch" data-text="GLITCHED">GLITCHED</div>
+      </div>
+      <div class="start-desc">Experience 2048 in three dimensions. Classic 2D, 3D Grid, and the Magic Cube.</div>
+      <button id="start-game-btn">START GAME</button>
+    </div>
+  </div>
+
+  <div id="boot-glitch" aria-hidden="true">
+    <div class="boot-glitch__flash"></div>
+    <div class="boot-glitch__slice boot-glitch__slice--a"></div>
+    <div class="boot-glitch__slice boot-glitch__slice--b"></div>
+    <div class="boot-glitch__scanlines"></div>
+  </div>
+
+  <div id="gameover-overlay" class="hidden">
+    <div class="gameover-card">
+      <div class="gameover-brand">
+        <div class="gameover-title">GAME OVER</div>
+        <div class="gameover-title gameover-subtitle" data-text="TRY AGAIN">TRY AGAIN</div>
+      </div>
+      <div class="gameover-desc">No more moves available. Restart to keep playing.</div>
+      <button id="gameover-restart-btn">RESTART</button>
+    </div>
+  </div>
+
+  <header id="top-controls" class="ui-shell" role="banner">
+    <div class="flip-card-inner">
+      
+      <div class="flip-card-front">
+        <div class="ui-brand">
+          <div class="ui-title-row">
+            <div class="ui-title">2048</div>
+            <div class="ui-glitch" data-text="GLITCHED">GLITCHED</div>
+          </div>
+          <div class="ui-subtitle" id="mode-badge">Classic to 3D</div>
+        </div>
+
+        <div class="ui-stats-row" aria-label="Scoreboard">
+          <div class="ui-score-card">
+            <div class="chip chip--score">
+              <span class="chip__k">Score</span>
+              <span class="chip__v" id="score">0</span>
+            </div>
+          </div>
+
+          <div class="ui-view-card">
+            <div class="chip chip--view" id="camera-row">
+              <span class="chip__k">View</span>
+              <span class="chip__v chip__v--small" id="view-name">Front</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ui-actions" aria-label="Game actions">
+          <button id="restart-btn" class="btn btn--sand" type="button">Restart</button>
+          <button id="flip-to-back-btn" class="btn btn--primary" type="button">Cheats</button>
+        </div>
+      </div>
+
+      <div class="flip-card-back">
+        <div class="ui-brand">
+          <div class="ui-title-row">
+            <div class="ui-title" style="color: #F08976;">SYSTEM</div>
+            <div class="ui-system-cheats" data-text="CHEATS">CHEATS</div>
+          </div>
+          <div class="ui-subtitle">Manual Phase Control</div>
+        </div>
+
+        <div class="ui-stats-row cheat-settings">
+          <label><span>Phase 2 (3D):</span> 
+            <select id="cheat-p2">
+              <option value="2">2</option>
+              <option value="4">4</option>
+              <option value="8" selected>8</option>
+              <option value="16">16</option>
+              <option value="32">32</option>
+              <option value="64">64</option>
+              <option value="128">128</option>
+              <option value="256">256</option>
+              <option value="512">512</option>
+              <option value="1024">1024</option>
+            </select>
+          </label>
+          <label><span>Phase 3 (Cube):</span> 
+            <select id="cheat-p3">
+              <option value="4">4</option>
+              <option value="8">8</option>
+              <option value="16" selected>16</option>
+              <option value="32">32</option>
+              <option value="64">64</option>
+              <option value="128">128</option>
+              <option value="256">256</option>
+              <option value="512">512</option>
+              <option value="1024">1024</option>
+              <option value="2048">2048</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="ui-actions">
+          <button id="toggle-btn" class="btn btn--primary" type="button">3D Grid</button>
+          <button id="to-grid-btn" class="btn btn--primary" type="button" style="display:none;">3D Grid</button>
+          <button id="to-flat-btn" class="btn btn--sand" type="button" style="display:none;">2D</button>
+          <button id="flip-to-front-btn" class="btn btn--sand" type="button" style="background: #314D63;">Return</button>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <div id="audio-controls" class="audio-panel" aria-label="Audio Controls">
+    <button id="toggle-sfx-btn" class="btn-audio" type="button" aria-label="Toggle Sound Effects">🔊 SFX</button>
+    <button id="toggle-music-btn" class="btn-audio" type="button" aria-label="Toggle Music">🎵 Music</button>
+  </div>
+
+  <div id="global-ui">
+    <div class="controls-hint" aria-live="polite">
+      <span id="hint-2d"><strong>2D:</strong> Use arrow keys or swipe to move tiles.</span>
+      <span id="hint-grid" style="display:none;"><strong>3D Grid:</strong> Arrows / WASD = move on the current face. Q = into the cube, E = out of the cube. Use the view buttons to change face.</span>
+      <span id="hint-rubik" style="display:none;"><strong>Cube:</strong> Drag a face to turn a layer. ← ↑ → ↓ = change face.</span>
+      <span id="hint-camera" style="display:none;"><br><strong>Camera:</strong> The arrow buttons only change the view. They do not move or merge tiles.</span>
+    </div>
+
+    <div class="rotate-controls" aria-label="Rotate controls">
+      <button class="rotate-btn rotate-up" data-rotate="up" aria-label="Rotate up" type="button">⬆</button>
+      <button class="rotate-btn rotate-left" data-rotate="left" aria-label="Rotate left" type="button">⬅</button>
+      <button class="rotate-btn rotate-right" data-rotate="right" aria-label="Rotate right" type="button">➡</button>
+      <button class="rotate-btn rotate-down" data-rotate="down" aria-label="Rotate down" type="button">⬇</button>
+    </div>
+
+    <div class="mode-side-controls" aria-label="Mode conversion controls">
+      <button id="side-to-grid-btn" class="mode-side-btn" type="button" style="display:none;">3D</button>
+      <button id="side-to-flat-btn" class="mode-side-btn" type="button" style="display:none;">2D</button>
+    </div>
+  </div>
+
+  <div id="game-container"></div>
+
+  <script src="constants.js"></script>
+
+  <script src="pets.js"></script>
+
+  <script src="logic.js"></script>
+
+  <script src="three-setup.js"></script>
+
+  <script src="audio.js"></script>
+
+  <script src="animation.js"></script>
+
+  <script src="input.js"></script>
+
+  <script src="camera.js"></script>
+
+</body>
+</html>

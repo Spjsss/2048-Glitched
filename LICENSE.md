@@ -1,10 +1,10 @@
 # PROPRIETARY LICENSE
 
-Copyright (c) 2026 [Sui Bian Fang]. All rights reserved.
+Copyright (c) 2026 Team [Sui Bian Fang]. All rights reserved.
 
 ## 1. OWNERSHIP
 The Software, including but not limited to the source code, assets, graphics, 
-music, and documentation, is the intellectual property of [YOUR NAME OR STUDIO NAME]. 
+music, and documentation, is the intellectual property of [Sui Bian Fang]. 
 This project is NOT open-source.
 
 ## 2. GRANT OF LICENSE
